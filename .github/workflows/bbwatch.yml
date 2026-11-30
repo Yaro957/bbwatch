@@ -1,0 +1,42 @@
+name: bbwatch
+
+on:
+  schedule:
+    - cron: "30 2 * * *"   # daily, 8:00 AM IST
+    - cron: "30 3 * * 0"   # Sunday digest, 9:00 AM IST
+  workflow_dispatch:        # lets you run it manually
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore state
+        uses: actions/cache@v4
+        with:
+          path: ~/.bbwatch_state.json
+          key: bbwatch-state-${{ github.run_id }}
+          restore-keys: bbwatch-state-
+
+      - name: Write config
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: printf 'BOT_TOKEN=%s\nCHAT_ID=%s\n' "$BOT_TOKEN" "$CHAT_ID" > ~/.bbwatch.env
+
+      - name: Run
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$SCHEDULE" = "30 3 * * 0" ]; then
+            python3 bbwatch.py --digest
+          else
+            python3 bbwatch.py
+          fi
+
+
+
+Use this token to access the HTTP API:
+9187828297:AAFPX-AaTXJxClY7KYfWok4FzRoserUgqZw
+Keep your token secure and store it safely, it can be used by anyone to control your bot.
