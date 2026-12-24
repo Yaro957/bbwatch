@@ -4,37 +4,94 @@ on:
   schedule:
     - cron: "30 2 * * *"   # daily, 8:00 AM IST
     - cron: "30 3 * * 0"   # Sunday digest, 9:00 AM IST
-  workflow_dispatch:        # lets you run it manually
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode"
+        type: choice
+        options:
+          - run
+          - digest
+        default: run
+      dry_run:
+        description: "Print output without sending Telegram alerts or saving state"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bbwatch
+  cancel-in-progress: false
 
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Restore state
-        uses: actions/cache@v4
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
-          path: ~/.bbwatch_state.json
-          key: bbwatch-state-${{ github.run_id }}
-          restore-keys: bbwatch-state-
+          python-version: "3.12"
 
-      - name: Write config
-        env:
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          CHAT_ID: ${{ secrets.CHAT_ID }}
-        run: printf 'BOT_TOKEN=%s\nCHAT_ID=%s\n' "$BOT_TOKEN" "$CHAT_ID" > ~/.bbwatch.env
-
-      - name: Run
-        env:
-          SCHEDULE: ${{ github.event.schedule }}
+      - name: Prepare state branch worktree
         run: |
-          if [ "$SCHEDULE" = "30 3 * * 0" ]; then
-            python3 bbwatch.py --digest
+          if git ls-remote --exit-code --heads origin bbwatch-state >/dev/null 2>&1; then
+            git fetch --depth 1 origin bbwatch-state
+            git worktree add --detach .state FETCH_HEAD
           else
-            python3 bbwatch.py
+            git worktree add --orphan -b bbwatch-state .state
           fi
 
+      - name: Run bbwatch
+        env:
+          CI: "true"
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          HEARTBEAT_CHAT_ID: ${{ secrets.HEARTBEAT_CHAT_ID }}
+          BBWATCH_DB: ${{ github.workspace }}/.state/state.db
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          CMD="run"
+          if [ "$SCHEDULE" = "30 3 * * 0" ] || [ "$INPUT_MODE" = "digest" ]; then
+            CMD="digest"
+          fi
+          ARGS=("$CMD")
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=("--dry-run")
+          fi
+          python3 -m bbwatch "${ARGS[@]}"
 
+      - name: Persist state to bbwatch-state branch
+        if: always() && inputs.dry_run != true
+        run: |
+          if [ ! -f .state/state.db ]; then
+            echo "No state.db produced; skipping push."
+            exit 0
+          fi
+          git -C .state config user.name "github-actions[bot]"
+          git -C .state config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C .state add state.db
+          if git -C .state diff --cached --quiet; then
+            echo "state.db unchanged."
+            exit 0
+          fi
+          git -C .state commit -m "state: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git -C .state push origin HEAD:refs/heads/bbwatch-state
 
-
+      - name: Notify failure via Telegram
+        if: failure()
+        env:
+          CI: "true"
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          HEARTBEAT_CHAT_ID: ${{ secrets.HEARTBEAT_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 -m bbwatch notify-error "bbwatch workflow failed (#${GITHUB_RUN_NUMBER}): ${RUN_URL}"

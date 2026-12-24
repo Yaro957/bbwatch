@@ -1,0 +1,143 @@
+[
+  {
+    "id": 0,
+    "handle": "acme_sec",
+    "name": "Acme Bug Bounty",
+    "url": "https://hackerone.com/acme_sec",
+    "website": "https://www.acme.com",
+    "offers_bounties": true,
+    "managed_program": true,
+    "submission_state": "open",
+    "response_efficiency_percentage": 92,
+    "average_time_to_first_program_response": 12.0,
+    "targets": {
+      "in_scope": [
+        {
+          "asset_identifier": "*.acme.com",
+          "asset_type": "WILDCARD",
+          "eligible_for_bounty": true,
+          "eligible_for_submission": true,
+          "max_severity": "critical"
+        },
+        {
+          "asset_identifier": "https://api.acme.com/v2",
+          "asset_type": "API",
+          "eligible_for_bounty": true,
+          "eligible_for_submission": true,
+          "max_severity": "critical"
+        },
+        {
+          "asset_identifier": "https://github.com/acme/sdk",
+          "asset_type": "SOURCE_CODE",
+          "eligible_for_bounty": true,
+          "eligible_for_submission": true,
+          "max_severity": "high"
+        },
+        {
+          "asset_identifier": "*.nonbounty.acme.com",
+          "asset_type": "WILDCARD",
+          "eligible_for_bounty": false,
+          "eligible_for_submission": true,
+          "max_severity": "medium"
+        }
+      ],
+      "out_of_scope": []
+    }
+  },
+  {
+    "id": 0,
+    "handle": "vdp_only",
+    "name": "Example VDP",
+    "url": "https://hackerone.com/vdp_only",
+    "website": "https://example.org",
+    "offers_bounties": false,
+    "managed_program": false,
+    "submission_state": "open",
+    "response_efficiency_percentage": 75,
+    "average_time_to_first_program_response": 0.0,
+    "targets": {
+      "in_scope": [
+        {
+          "asset_identifier": "*.example.org",
+          "asset_type": "WILDCARD",
+          "eligible_for_bounty": false,
+          "eligible_for_submission": true,
+          "max_severity": "critical"
+        }
+      ],
+      "out_of_scope": []
+    }
+  },
+  {
+    "id": 0,
+    "handle": "low_sev_prog",
+    "name": "Low Sev Program",
+    "url": "https://hackerone.com/low_sev_prog",
+    "website": "https://lowsev.test",
+    "offers_bounties": true,
+    "managed_program": false,
+    "submission_state": "open",
+    "response_efficiency_percentage": 88,
+    "average_time_to_first_program_response": 24.0,
+    "targets": {
+      "in_scope": [
+        {
+          "asset_identifier": "a.lowsev.test",
+          "asset_type": "URL",
+          "eligible_for_bounty": true,
+          "eligible_for_submission": true,
+          "max_severity": "none"
+        },
+        {
+          "asset_identifier": "b.lowsev.test",
+          "asset_type": "URL",
+          "eligible_for_bounty": true,
+          "eligible_for_submission": true,
+          "max_severity": "none"
+        },
+        {
+          "asset_identifier": "c.lowsev.test",
+          "asset_type": "URL",
+          "eligible_for_bounty": true,
+          "eligible_for_submission": true,
+          "max_severity": "none"
+        }
+      ],
+      "out_of_scope": []
+    }
+  },
+  {
+    "id": 0,
+    "handle": "paused_prog",
+    "name": "Paused Program",
+    "url": "https://hackerone.com/paused_prog",
+    "offers_bounties": true,
+    "submission_state": "soft_launched",
+    "response_efficiency_percentage": 95,
+    "targets": {
+      "in_scope": [
+        {
+          "asset_identifier": "*.paused.test",
+          "asset_type": "WILDCARD",
+          "eligible_for_bounty": true,
+          "eligible_for_submission": true,
+          "max_severity": "critical"
+        },
+        {
+          "asset_identifier": "api.paused.test",
+          "asset_type": "API",
+          "eligible_for_bounty": true,
+          "eligible_for_submission": true,
+          "max_severity": "high"
+        },
+        {
+          "asset_identifier": "app.paused.test",
+          "asset_type": "URL",
+          "eligible_for_bounty": true,
+          "eligible_for_submission": true,
+          "max_severity": "high"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "outscale",
+    "name": "3DS OUTSCALE",
+    "public": true,
+    "disabled": false,
+    "managed": null,
+    "min_bounty": 50,
+    "max_bounty": 5000,
+    "targets": {
+      "in_scope": [
+        {"target": "https://cockpit.outscale.com/", "type": "web-application"},
+        {"target": "https://api.outscale.com/", "type": "api"},
+        {"target": "*.outscale.cloud", "type": "wildcard"}
+      ],
+      "out_of_scope": []
+    }
+  },
+  {
+    "id": "dict-drift-program",
+    "name": "Dict Drift Co",
+    "public": true,
+    "disabled": false,
+    "managed": null,
+    "max_bounty": {"value": 4000, "currency": "EUR"},
+    "targets": {
+      "in_scope": [
+        {"target": "*.drift.eu", "type": "wildcard"},
+        {"target": "https://api.drift.eu", "type": "api"},
+        {"target": "https://app.drift.eu", "type": "web-application"}
+      ]
+    }
+  },
+  {
+    "id": "disabled-ywh",
+    "name": "Disabled YWH",
+    "public": true,
+    "disabled": true,
+    "managed": null,
+    "max_bounty": 6000,
+    "targets": {
+      "in_scope": [
+        {"target": "*.disabled.eu", "type": "wildcard"},
+        {"target": "https://a.disabled.eu", "type": "web-application"},
+        {"target": "https://b.disabled.eu", "type": "web-application"}
+      ]
+    }
+  },
+  {
+    "id": "bad-dict-ywh",
+    "name": "Unexpected Schema",
+    "public": true,
+    "disabled": false,
+    "max_bounty": {"mystery_key": 9999},
+    "targets": {
+      "in_scope": [
+        {"target": "https://bad.eu", "type": "web-application"}
+      ]
+    }
+  }
+]

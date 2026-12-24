@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bbwatch"
+version = "2.0.0"
+description = "Score public bug bounty programs across H1, Bugcrowd, Intigriti, and YesWeHack and alert via Telegram (stdlib only)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+bbwatch = "bbwatch.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.10",
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["bbwatch*"]
+
+[tool.setuptools.package-data]
+bbwatch = ["config.toml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+files = ["bbwatch", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

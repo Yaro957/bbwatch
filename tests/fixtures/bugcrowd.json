@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Acme Corp Bug Bounty",
+    "url": "https://bugcrowd.com/engagements/acme-bbp",
+    "allows_disclosure": false,
+    "managed_by_bugcrowd": true,
+    "safe_harbor": "full",
+    "max_payout": 12000,
+    "targets": {
+      "in_scope": [
+        {
+          "type": "api",
+          "target": "https://api.acme.com/",
+          "uri": "https://api.acme.com/",
+          "name": "Acme API",
+          "ipAddress": ""
+        },
+        {
+          "type": "website",
+          "target": "https://app.acme.com/",
+          "uri": "https://app.acme.com/",
+          "name": "Acme Web",
+          "ipAddress": ""
+        },
+        {
+          "type": "ios",
+          "target": "id123456789",
+          "uri": "",
+          "name": "Acme iOS",
+          "ipAddress": ""
+        }
+      ],
+      "out_of_scope": [
+        {
+          "type": "website",
+          "target": "https://status.acme.com/",
+          "uri": "https://status.acme.com/",
+          "name": "Status Page",
+          "ipAddress": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Legacy Group Layout",
+    "url": "https://bugcrowd.com/engagements/legacy-layout",
+    "managed_by_bugcrowd": true,
+    "max_payout": 5000,
+    "target_groups": [
+      {
+        "name": "In scope",
+        "in_scope": true,
+        "targets": [
+          {
+            "category": "website",
+            "target": "*.legacy.example",
+            "name": "Legacy Wildcard"
+          },
+          {
+            "category": "api",
+            "target": "api.legacy.example",
+            "name": "Legacy API"
+          },
+          {
+            "category": "android",
+            "target": "com.legacy.app",
+            "name": "Legacy Android"
+          }
+        ]
+      },
+      {
+        "name": "Out of scope",
+        "in_scope": false,
+        "targets": [
+          {
+            "category": "website",
+            "target": "blog.legacy.example",
+            "name": "Blog"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tiny Payout BC",
+    "url": "https://bugcrowd.com/engagements/tiny-bc",
+    "managed_by_bugcrowd": true,
+    "max_payout": 250,
+    "targets": {
+      "in_scope": [
+        {"type": "website", "target": "a.tiny.example"},
+        {"type": "website", "target": "b.tiny.example"},
+        {"type": "website", "target": "c.tiny.example"}
+      ]
+    }
+  }
+]
