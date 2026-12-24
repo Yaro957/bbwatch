@@ -72,7 +72,7 @@ Tuning weights, floors, cooldowns, FX URL/fallbacks, and `mute_patterns`/`allow_
 ## GitHub Actions
 
 - [`.github/workflows/bbwatch.yml`](.github/workflows/bbwatch.yml): runs daily (`30 2 * * *`) for opportunity alerts and Sundays (`30 3 * * 0`) for the digest, persists `state.db` to the orphan `bbwatch-state` branch with `if: always()`, enforces `concurrency`, `timeout-minutes: 15`, pinned action SHAs, and sends a Telegram alert on job failure.
-- [`.github/workflows/ci.yml`](.github/workflows/ci.yml): runs `pytest`, `ruff check`, `ruff format --check`, and `mypy`.
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml): runs the stdlib `unittest` suite with no pip installs.
 
 > Note: GitHub disables scheduled workflows after 60 days without repository activity. Watch the daily heartbeat so a silent disable does not go unnoticed.
 
@@ -80,12 +80,6 @@ Tuning weights, floors, cooldowns, FX URL/fallbacks, and `mute_patterns`/`allow_
 
 ```bash
 python3 -m unittest discover -s tests -v
-# Or with dev extras installed:
-pip install -e ".[dev]"
-pytest -v
-ruff check .
-ruff format --check .
-mypy
 ```
 
 ## License

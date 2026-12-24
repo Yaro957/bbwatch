@@ -14,31 +14,8 @@ dependencies = []
 [project.scripts]
 bbwatch = "bbwatch.cli:main"
 
-[project.optional-dependencies]
-dev = [
-  "mypy>=1.10",
-  "pytest>=8.0",
-  "ruff>=0.6",
-]
-
 [tool.setuptools.packages.find]
 include = ["bbwatch*"]
 
 [tool.setuptools.package-data]
 bbwatch = ["config.toml"]
-
-[tool.ruff]
-line-length = 100
-target-version = "py311"
-
-[tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
-
-[tool.mypy]
-python_version = "3.11"
-strict = true
-warn_unused_ignores = true
-files = ["bbwatch", "tests"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
